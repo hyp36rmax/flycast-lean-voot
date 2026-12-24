@@ -1,0 +1,19 @@
+PROJECT OT v0.8.0-rc.2 | Native runtime build records
+
+The runtime pair was built with MSVC 14.51 for Windows x64.
+LAN.json, Solo-Local.json and libraries.json preserve earlier build records.
+For this release, use the hashes in LAN-receipt.json and Solo-Local-receipt.json.
+Use the role-specific network headers and the renderer-specific Quad header as
+provided. The release uses the production menu definition. package_native.py
+shortens absolute build paths in read-only data after linking and checks other
+sections for changes. Packaged output is Build-<role>/ProjectOT-Runtime.exe.
+
+Rebuilding and relinking
+The CMake files compile the libraries from the included source. For example,
+modify libusb in Flycast/core/deps/DreamPicoPort-API/ext/libusb-cmake/libusb
+and rerun the role build from a clean folder. Keep the generated out directory
+for incremental relinking with cmake --build out --config Release --target
+flycast --parallel 1 from Build-<role>. Run package_native.py with that role
+from the source folder after an incremental link. Local paths and tool versions
+can affect hashes. Release launcher pins apply to the distributed images.
+Rebuilt images are for separate development use. See RELINK.txt for the explicit local build route.

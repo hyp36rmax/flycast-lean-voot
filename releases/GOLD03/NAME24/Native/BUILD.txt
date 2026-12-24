@@ -1,0 +1,36 @@
+PROJECT OT v0.8.0-rc.2 | Windows x64 native runtime source
+
+This archive includes the source and build instructions for Solo, Local VS
+and LAN VS. Supply your own game and BIOS archives to play.
+
+Build from a short writable path on Windows x64 with Visual Studio 2026 C++ tools
+(MSVC 14.51), Windows SDK 10.0.26100.0, CMake 4.x and Python 3.13 on PATH.
+Extract all files. Run these commands from the directory containing build.py.
+
+python build.py Solo-Local
+python build.py LAN
+
+Each command creates a separate Build-<role> sibling. Start from an empty build
+folder when removing source files or changing toolchains. CMake configures the
+bundled dependencies and MSBuild builds Release. Output is under out/Release.
+Build Solo-Local first, then LAN. Each build produces a separate executable.
+Keep the installed runtimes intact. Follow RELINK.txt to select a local build.
+
+Flycast/ is the recovered common tree. LAN/ and Solo-Local/ contain the per-role
+changes. The Project OT changes include hosted startup, cabinet communication,
+training, input, display, audio and diagnostics. Role JSON files identify original
+link inputs by digest and map each direct source or resource to the recovered
+file. libraries.json maps bundled static libraries to build records and source.
+The original binaries used incremental MSVC replacements. The receipts identify the shipped binaries.
+Packaging shortens compiler paths in read-only data after linking. Local
+build paths and compiler output can affect code layout and file hashes.
+See CANDIDATE.txt for details. This archive excludes the managed launcher,
+game and BIOS.
+
+Retain original copyright notices and license texts. See Flycast/LICENSE,
+Flycast/COPYING.GPL3, licenses/components, licenses/native and dependency
+source headers. The integration review tracks the GPLv3 route for the native
+combination, MPL-covered libjuice sources and LGPL libusb replacement/relinking.
+To change a bundled dependency, edit its source in Flycast/core/deps and run
+the appropriate build from a fresh directory. Do not treat this technical
+inventory as authorization to redistribute third-party material.

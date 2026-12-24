@@ -1,3 +1,9 @@
+# NAME24 and VMU01
+
+Use Windows x64 and Python 3.13. Run the adjacent restore.py with the original parts intact. The current verified archives appear under NAME24. Files in the parent directory are the original GOLD03 inputs. Both runtime roles use 24 px player names at standard scale.
+
+## Original recovery record
+
 # GOLD03 native source
 
 Run `python restore.py` in this folder. Keep the numbered files together. The script works offline and verifies SHA-256 before writing each archive. Extract the native source ZIP to a short Windows path. Read BUILD.txt, CANDIDATE.txt and RELINK.txt. Build Solo-Local and LAN separately using Python 3.13, Visual Studio 2026 C++ (MSVC 14.51), Windows SDK 10.0.26100.0 and CMake 4.x. The archive carries the original candidate notes.

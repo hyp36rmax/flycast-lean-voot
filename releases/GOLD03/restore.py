@@ -21,3 +21,6 @@ for name, (count, expected) in archives.items():
     if hashlib.sha256(dest.read_bytes()).hexdigest() != expected.lower():
         raise SystemExit(f'Existing file differs. Move it before restoring {name}')
     print('Verified', name, expected)
+
+import runpy
+runpy.run_path(str(root/"NAME24"/"assemble.py"))
