@@ -24,3 +24,17 @@ for name, (count, expected) in archives.items():
 
 import runpy
 runpy.run_path(str(root/"NAME24"/"assemble.py"))
+# Retain previous filenames for offline recovery and older build scripts.
+target = root / "AJIM01"
+expected, name = (target / "SHA256SUMS.txt").read_text().split()
+data = (root / "NAME24" / "ProjectOT-RC2-GOLD03-Native-Source.zip").read_bytes()
+if hashlib.sha256(data).hexdigest() != expected.lower():
+    raise ValueError("RC2 source checksum mismatch")
+dest = target / name
+if dest.exists():
+    if dest.read_bytes() != data:
+        raise ValueError(f"Conflicting file {dest}")
+else:
+    with dest.open("xb") as out:
+        out.write(data)
+print("Verified", name, expected)

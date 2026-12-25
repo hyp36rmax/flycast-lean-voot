@@ -1,6 +1,10 @@
+# RC2 native source
+
+Run `python restore.py` on Windows x64 with Python 3.13. Keep all numbered parts and NAME24 inputs intact. Find `Flycast-Lean-VOOT-v0.8.0-rc.2-Source.zip` and its SHA-256 in AJIM01. Both runtime roles use unchanged NAME24 native source. Earlier names below identify recovery inputs.
+
 # NAME24 and VMU01
 
-Use Windows x64 and Python 3.13. Run the adjacent restore.py with the original parts intact. The current verified archives appear under NAME24. Files in the parent directory are the original GOLD03 inputs. Both runtime roles use 24 px player names at standard scale.
+Use Windows x64 and Python 3.13. Run the adjacent restore.py with the original parts intact. Intermediate archives appear under NAME24. Files in the parent directory are the original GOLD03 inputs. Both runtime roles use 24 px player names at standard scale.
 
 ## Original recovery record
 
