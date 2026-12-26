@@ -110,8 +110,8 @@
       "gameplayPanelsResized": false
     }
   ],
-  "integrationAuthorization": "Maintainer authorized private README/rendering-document integration in a draft PR.",
-  "publicPublication": "NOT AUTHORIZED; screenshot rights and public distribution require separate approval.",
+  "integrationAuthorization": "VIS-01 B2 gameplay captures for README and rendering notes.",
+  "publicPublication": "Maintainer approved these three captures for public project documentation in DOC07.",
   "limits": [
     "Scoped to reproduced scene and visibility change, not full gameplay or production qualification.",
     "Polygon records are geometry-submission evidence, not FPS or latency.",

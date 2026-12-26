@@ -1,6 +1,6 @@
 # Development history V1.0
 
-Source-history review draft. The approved V1.0 narrative is [pending import](docs/DOCUMENTATION-STATUS.md).
+Follow Runtime development from Flycast 2.7 through RC2. Each checkpoint below identifies a specific source revision.
 
 | Milestone | Commit | Source progression |
 | --- | --- | --- |
@@ -10,9 +10,10 @@ Source-history review draft. The approved V1.0 narrative is [pending import](doc
 | M08 integration | `7a2944477af1` | Lean and hosted lineage |
 | PLAY04-R3 preservation | `f2a8b707613e` | Accepted runtime snapshot recovery |
 | GOLD01 preservation | `943ce300d4b1` | Subsequent runtime/source recovery |
-| Solo/Local source | `d275fdabcad18` | Current preserved variant |
+| Solo/Local source | `d275fdabcad18` | Preserved November variant |
 | LAN source | `1a00ec4723a1` | Cabinet-link additions over Solo/Local |
 | Consolidated selection | `e8d678072a10` | Explicit selection of both implementations |
+| PROJECT OT RC2 source | [`6560b971b2b4`](https://github.com/hyp36rmax/flycast-lean-voot/commit/6560b971b2b49ee758875e572a3fb369419ed152) | [RC2 Runtime source](https://github.com/hyp36rmax/flycast-lean-voot/releases/tag/source-v0.8.0-rc.2) and offline restore references |
 
 Rendering/performance studies also used isolated snapshots. Their manifests distinguish the measured studies from the later Git checkpoints. The [performance record](docs/performance/PERFORMANCE.md) identifies which implementations remain present.
 
@@ -22,18 +23,18 @@ The `backup/project-ot-golden` branch retains the selected runtime source, diver
 
 The five earlier preservation branches remain available. Their retirement requires maintainer approval. Existing technical records describe their own historical checkpoints.
 
-## Approved narrative import
+## PROJECT OT journals
 
-The full frozen Development History V1.0 draft remains unavailable. The verified source index and recovery text above are retained. This checklist reserves the missing narrative for import from that original draft.
+[Development Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/development-history.md) · [Engineering & Technical Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md) · [Secret Arena Research](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md)
 
-| Narrative section | Existing verified material | Import status |
-| --- | --- | --- |
-| Why the project started and why Flycast was chosen | [Approved README introduction](README.md#about-the-project) and upstream source identity | Pending approved historical narrative |
-| Establishing the Lean runtime | Lean source checkpoint in the index | Pending approved historical narrative |
-| PowerVR projection and clipping investigation | [Rendering record](docs/rendering/RENDERING.md#hor-projection-and-clipping) | Pending approved historical narrative |
-| VOOT visibility and recovered submitted geometry | [Visibility record](docs/rendering/RENDERING.md#voot-horizontal-visibility) | Pending approved historical narrative |
-| SH-4 execution and rendering performance | [Retained studies](docs/performance/PERFORMANCE.md) | Pending approved historical narrative |
-| NAOMI cabinet communication | [Communication record](docs/ENGINEERING.md#cabinet-communication) | Pending approved historical narrative |
-| Solo, Local VS and LAN preservation | Variant checkpoints and recovery manifest above | Pending approved historical narrative |
-| Unsuccessful experiments and lessons | [Recorded rejected work](docs/performance/PERFORMANCE.md#limits-and-rejected-work) | Pending approved historical narrative |
-| Consolidation, source recovery and reproducibility | Consolidation checkpoint and recovery manifest above; frozen-binary equivalence remains unresolved | Pending approved historical narrative |
+| Topic | Runtime record |
+|---|---|
+| Why the project started and why Flycast was chosen | [Approved README introduction](README.md#about-the-project) and upstream source identity |
+| Establishing the Lean runtime | Lean source checkpoint in the index |
+| PowerVR projection and clipping investigation | [Rendering record](docs/rendering/RENDERING.md#hor-projection-and-clipping) |
+| VOOT visibility and recovered submitted geometry | [Visibility record](docs/rendering/RENDERING.md#voot-horizontal-visibility) |
+| SH-4 execution and rendering performance | [Retained studies](docs/performance/PERFORMANCE.md) |
+| NAOMI cabinet communication | [Communication record](docs/ENGINEERING.md#cabinet-communication) |
+| Solo, Local VS and LAN preservation | Variant checkpoints and recovery manifest above |
+| Unsuccessful experiments and lessons | [Recorded rejected work](docs/performance/PERFORMANCE.md#limits-and-rejected-work) |
+| Consolidation, source recovery and reproducibility | Consolidation checkpoint and recovery manifest above. Rebuilds can differ from frozen binaries. |

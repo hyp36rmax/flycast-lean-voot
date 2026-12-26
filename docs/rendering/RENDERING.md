@@ -54,7 +54,7 @@ These are new captures from the same preserved ver854 Solo state, with physical 
 
 Independent recounting of the **new** sample-2 records reproduces 0/0/0 → 348/201/27 polygons in the three far-mesh groups (576 restored records), and 1,687 → 2,411 for the whole sample. Other legitimately submitted geometry accounts for the remaining increase. These are geometry-submission measurements, not gameplay FPS or latency results. The earlier VIS-03 figure remains historical evidence.
 
-The [VIS-01 provenance record](../assets/rendering/vis01-provenance.json) identifies source differences, compiler/SDK, executable and image hashes, and matching conditions. Private raw diagnostics, game/BIOS archives and source/build workspaces are excluded. The maintainer authorized this private draft integration; public publication and screenshot-rights approval remain separate. The comparison qualifies this reproduced scene, not all stages, camera angles or the current production runtime.
+The [VIS-01 provenance record](../assets/rendering/vis01-provenance.json) identifies source differences, compiler/SDK, executable and image hashes, and matching conditions. Private raw diagnostics, game/BIOS archives and source/build workspaces are excluded. The comparison qualifies this reproduced scene, not all stages, camera angles or the current production runtime.
 
 ## Aspect and HUD qualification
 
@@ -64,4 +64,4 @@ World expansion and HUD placement need separate review. The targeted visibility 
 
 ## Maintainer figure review
 
-The [asset checklist](../assets/ASSET-CHECKLIST.md) plans matched captures and projection/visibility figures. The technical figures are available for maintainer review. VIS-01 now has a verified matched scene and provenance for private integration. Public screenshot-rights approval and hardware imagery remain pending. [Figure evidence](../assets/VISUAL-EVIDENCE.md)
+The [asset checklist](../assets/ASSET-CHECKLIST.md) plans matched captures and projection/visibility figures. The technical figures are available for maintainer review. VIS-01 documents one verified scene. VIS-08 hardware photography remains separate. [Figure evidence](../assets/VISUAL-EVIDENCE.md)

@@ -1,6 +1,12 @@
 # Maintainer documentation review
 
-This is the internal import and editorial review record. Reader-facing implementation notes begin in [Engineering](ENGINEERING.md).
+Start with [Engineering](ENGINEERING.md) for Runtime implementation notes.
+
+## RC2 documentation
+
+[Development Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/development-history.md) · [Engineering & Technical Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md) · [Secret Arena Research](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md)
+
+Keep Runtime source history alongside published journals. Preserve original checkpoint IDs, measurement tables, rejected experiments and recovery records. RC2 coverage links to release-specific evidence. Earlier build qualifications retain their original scope.
 
 ## Approved README introduction
 
@@ -13,8 +19,8 @@ The full introduction supplied for FLV-DOC01-A2 is imported verbatim at the begi
 | Rendering | Matrix, clipping, DX11 and guarded visibility source; historical findings | Editorially aligned; broader rendering qualification remains open |
 | Performance | Retained study values, workloads, counters and manifests | Editorially aligned; hardware linkage and consolidated-source performance characterization remain open |
 | Hardware | Verified build recipe; incomplete device linkage | Concise scope note retained |
-| Changelog | Verified Git checkpoints | Source milestone index retained; approved V1.0 wording remains pending import |
-| Development history V1.0 | Verified index and recovery records | Full frozen narrative blocked on original draft; import checklist added |
+| Changelog | [RC2 and earlier checkpoints](../CHANGELOG.md) | Release and development records separated |
+| Development history V1.0 | [Runtime source index](../DEVELOPMENT_HISTORY_V1.0.md) | Links to all three PROJECT OT journals |
 | Credits and assets | Existing upstream attribution and notices | Final credit, asset-rights and publication review remains open |
 
 ## Historical and current notes
@@ -25,6 +31,6 @@ The [consolidation note](engineering/FLV-GIT01-Consolidation.md) records the cur
 
 ## Remaining review
 
-Recover the full approved Development History V1.0 draft and any remaining approved document/asset manifests. Apply the maintainer's planned publication edits through PR #1. The [asset checklist](assets/ASSET-CHECKLIST.md) tracks separate visual review.
+Keep [asset review](assets/ASSET-CHECKLIST.md) separate. Original V1.0 draft and publication manifests remain archival items. Published PROJECT OT journals provide RC2 coverage.
 
 Editorial checks and rendered Markdown validation are separate from the [distribution licensing review](LICENSING.md#review-before-distribution).

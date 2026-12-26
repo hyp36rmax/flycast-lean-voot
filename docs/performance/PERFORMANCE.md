@@ -1,6 +1,27 @@
 # Performance evidence
 
-Profiling helped us choose small changes that addressed measured host costs. Each study below belongs to its retained workload and source snapshot. Consolidated `main` has source and regression validation, while its own performance characterization remains pending.
+## Local VS: Flycast 2.7 vs. Flycast Lean VOOT
+
+Temjin vs. Raiden, 11 seconds of combat per run. Pre-RC2 builds ran on a Ryzen 9 5950X and RTX 3090 with DX11 widescreen at 1080 px internal height.
+
+| Measurement | Flycast 2.7 | Flycast Lean VOOT |
+|---|---:|---:|
+| P1 median software input | 10.70 ms | 8.25 ms |
+| P2 median software input | 10.47 ms | 8.52 ms |
+| Average of both player medians | 10.59 ms | 8.39 ms |
+| Inputs over 16.67 ms | 38/165 (23.0%) | 18/153 (11.8%) |
+| P1 renderer frame interval at P95 | 28.52 ms | 19.27 ms |
+| P2 renderer frame interval at P95 | 28.57 ms | 19.13 ms |
+
+Average software input time across both player medians dropped **2.20 ms (21%)**. Samples exceeding one 60 Hz frame fell by 11.2 percentage points, a **49% relative reduction**.
+
+**Input timing** used one run per build. Synthetic inputs entered Flycast 2.7 at JVS read and Lean through its controller worker. Timing ended at host detection. Different entry points limit direct comparison. Physical button-to-screen latency remains outside this test.
+
+**Frame pacing** used a separate renderer test. One Flycast 2.7 run compared with two pooled Lean runs showed **33% shorter P95 frame intervals**.
+
+[RC2 test conditions](https://github.com/hyp36rmax/project-ot/blob/main/RELEASE-NOTES.md#what-changed-during-combat) · [Technical Journal measurements](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#published-rc2-performance-comparison)
+
+Each study below covers its own workload and source snapshot. Results do not establish performance for every build on `main`.
 
 The [measurement extract](measurements.json) preserves the recorded values, workloads and SHA-256 identities for the maintainer's source records.
 

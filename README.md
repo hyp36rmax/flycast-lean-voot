@@ -64,6 +64,14 @@ No commercial game ROMs, NAOMI BIOS files, or proprietary SEGA assets are includ
 
 **Preserve the game. Improve the experience.**
 
+## PROJECT OT RC2
+
+Two players, two linked NAOMI cabinets, one PC. Local VS brought input timing into focus. How quickly does each player’s movement or weapon input register during combat?
+
+[PROJECT OT RC2](https://github.com/hyp36rmax/project-ot/releases/tag/v0.8.0-rc.2) covers Solo, Local VS, LAN VS and Training. For a matching Runtime build, start with [RC2 Runtime source](https://github.com/hyp36rmax/flycast-lean-voot/releases/tag/source-v0.8.0-rc.2).
+
+[Development Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/development-history.md) · [Engineering & Technical Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md) · [Secret Arena Research](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md)
+
 ## Technical Improvements
 
 Getting the original game running gave us a baseline. The work that followed focused on the points where its arcade assumptions meet Flycast's rendering, execution and communication paths.
@@ -84,13 +92,13 @@ A matched 3840×1080 Solo replay shows the visibility correction restoring the f
 
 Left: original visibility. Right: correction enabled. Both captures retain the same projection and vertical framing. This documents restored geometry submission, not a gameplay FPS gain. [Full-resolution captures and provenance](docs/rendering/RENDERING.md#vis-01-matched-gameplay-comparison) · [Projection and clipping diagram](docs/assets/rendering/horplus-clipping.svg)
 
-The gameplay captures depict original game artwork and are included for authorized private maintainer review. Public screenshot distribution remains unapproved.
+Gameplay captures show original SEGA artwork.
 
 ## Performance and Validation
 
-Focused measurements helped us decide which changes were worth keeping. Their workloads, sample counts and counterexamples are recorded in the [performance notes](docs/performance/PERFORMANCE.md). Those studies measure particular host costs; the consolidated source still needs its own performance characterization.
+During short pre-RC2 Local VS runs, P1 and P2 median software input times averaged **8.39 ms** with Lean and **10.59 ms** with Flycast 2.7. [Test setup and measurement limits](docs/performance/PERFORMANCE.md#local-vs-flycast-27-vs-flycast-lean-voot) cover input timing and a separate frame pacing comparison.
 
-Both Windows x64 Release profiles built from a clean source checkout. Focused rendering, host, transport and actual runtime startup/shutdown checks passed at source checkpoint `e8d678072a10`. Full physical gameplay and sustained cross-PC LAN qualification remain open for that revision. [Validation scope](docs/ENGINEERING.md#validation-scope)
+Both Windows x64 profiles passed focused build and startup checks at `e8d678072a10`. [Validation scope](docs/ENGINEERING.md#validation-scope) separates those checks from RC2 gameplay results.
 
 The [parser figure](docs/assets/performance/rd03d-parser.svg) retains mean and P99 timings; the [SH-4 figure](docs/assets/performance/rd03e-dispatch.svg) includes the render-start P99 regression; the [NAOMI waiting figure](docs/assets/performance/rd04a-link-wait.svg) includes both cabinet roles. Detailed charts stay with their technical notes. [Figure evidence and limits](docs/assets/VISUAL-EVIDENCE.md) distinguish historical measurements from current-source validation.
 
@@ -102,7 +110,7 @@ Use `FLYCAST_OT_LAN_TRANSPORT=OFF` for Solo/Local and `ON` for the preserved LAN
 
 ## Development History
 
-The [source-history index](DEVELOPMENT_HISTORY_V1.0.md) follows the upstream foundation, retained improvements and recovery checkpoints. The full approved Development History V1.0 narrative is still pending import. Its existing verified content remains available while that original draft is recovered.
+Follow [Runtime source history](DEVELOPMENT_HISTORY_V1.0.md) for Git checkpoints and recovery records. Read [Behind PROJECT OT](https://github.com/hyp36rmax/project-ot/blob/main/docs/development-history.md) for development decisions from RC1 through RC2.
 
 ## Documentation
 

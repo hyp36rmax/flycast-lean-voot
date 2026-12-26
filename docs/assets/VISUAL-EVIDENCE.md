@@ -1,12 +1,12 @@
 # Technical figure evidence and review
 
-The figures document source behavior and retained measurements. VERIFIED means the illustrated claim was checked against that source/evidence; it does not establish complete physical gameplay qualification, approve image rights, or authorize publication. Maintainer review and merge approval remain pending.
+The figures document source behavior and retained measurements. VERIFIED means the illustrated claim was checked against that source/evidence; it does not establish complete physical gameplay qualification, approve image rights, or authorize publication.
 
 ## Asset inventory
 
 | ID | Asset | Classification | Scope |
 | --- | --- | --- | --- |
-| VIS-01 | [Matched 3840×1080 visibility comparison](rendering/voot-visibility-comparison.png) | VERIFIED | New B2 source-controlled comparison; private integration authorized, public rights approval remains open |
+| VIS-01 | [Matched 3840×1080 visibility comparison](rendering/voot-visibility-comparison.png) | VERIFIED | B2 comparison approved for README and rendering notes |
 | VIS-02 | [Hor+ and clipping](rendering/horplus-clipping.svg) | VERIFIED | Exact equal-height aspect ratios; separate submission and clipping responsibilities |
 | VIS-03 | [Submitted polygon records](rendering/visibility-submission.svg) | VERIFIED | Historical numeric replay evidence; the new gameplay comparison is tracked as VIS-01 |
 | VIS-04 | [Runtime interfaces](architecture/runtime-interfaces.svg) | VERIFIED | Public C++ runtime contracts; external host internals excluded |
@@ -21,7 +21,7 @@ The [rendering document](../rendering/RENDERING.md#vis-01-matched-gameplay-compa
 
 All four captured geometry streams per role match historical counterparts; projection matrices agree. Newly measured sample-2 counts reproduce 0 → 576 in the identified far-mesh groups and 1,687 → 2,411 overall. The unmodified full-frame PNGs are 3840×1080; the comparison adds labels without resizing either panel. This is a matched rendered-state/capture-sequence result; no absolute guest simulation-frame ID was exported.
 
-The maintainer has authorized integration into a private draft PR. That authorization does not establish public screenshot rights or permit public distribution. Broader scene/gameplay qualification and VIS-08 remain open.
+VIS-01 covers one matched scene. Broader gameplay qualification and VIS-08 remain separate.
 
 ## VIS-02 projection and clipping
 
@@ -39,7 +39,7 @@ The [aggregate record](rendering/rd02d-submission.json) retains hashes of the en
 
 The investigation used an isolated RD02D source snapshot, not a new Git commit, against pinned upstream `5aa091fde632fb332c8d8c34e280d62dc951954c`. The source manifest identifies the snapshot. Its final Release executable identity does not independently identify each intermediate diagnostic trace build. The figure makes no final-binary performance claim. Short physical checks reported in the historical record do not replace full stage/camera/HUD or current consolidated-source qualification.
 
-The groups are local material/mesh evidence, not formal guest object IDs. The bar uses a linear zero-based 0–600 polygon scale and represents counts, not geometric size. No gameplay frames were synthesized. The new [VIS-01 B2 comparison](../rendering/RENDERING.md#vis-01-matched-gameplay-comparison) supplies matched gameplay images for private review; public rights approval remains open.
+The groups are local material/mesh evidence, not formal guest object IDs. The bar uses a linear zero-based 0–600 polygon scale and represents counts, not geometric size. No gameplay frames were synthesized. The new [VIS-01 B2 comparison](../rendering/RENDERING.md#vis-01-matched-gameplay-comparison) shows both captures.
 
 ## VIS-04 runtime interfaces
 
@@ -69,7 +69,7 @@ The maintainer archive contains original 1440×1080 (4:3) and 3840×1080 (32:9) 
 
 1920×1080 image candidates also exist in later display/effect investigations. Dimensions alone do not establish Hor+ flags, scene suitability or accepted source revision. Some captures belong to explicitly rejected experiments and must not illustrate accepted rendering behavior. Those older candidates do not replace the new source-controlled B2 comparison. VIS-01 now uses the newly verified pair; other gameplay captures still require their own provenance and rights review.
 
-Known build tools are documented in [validation platform](../hardware/VALIDATION-PLATFORM.md). Runtime device names or monitor logs are not a hardware compatibility test. No suitable authenticated hardware photograph was identified in the scoped archive search; bundled upstream artwork was excluded. Exact models, drivers, OS, binary/source linkage, test scope, image rights and privacy review are still required for VIS-08. Only the three verified VIS-01 B2 gameplay PNGs are integrated privately. No hardware photograph is added.
+Known build tools are documented in [validation platform](../hardware/VALIDATION-PLATFORM.md). Runtime device names or monitor logs are not a hardware compatibility test. No suitable authenticated hardware photograph was identified in the scoped archive search; bundled upstream artwork was excluded. Exact models, drivers, OS, binary/source linkage, test scope, image rights and privacy review are still required for VIS-08. VIS-01 includes three verified gameplay PNGs. No hardware photograph is added.
 
 ## Maintenance and visual validation
 
@@ -77,4 +77,4 @@ Run `python docs/assets/generate_visuals.py` from any directory using Python 3. 
 
 Every SVG was rasterized and visually inspected. Browser checks cover 720-pixel desktop figures and 358-pixel figure space in a 390-pixel mobile viewport, each against light and dark surroundings. No text extends outside a viewBox; detailed SVGs remain zoomable. Relative Markdown image targets resolve. The SVG/image subset uses standard GitHub-compatible elements; the draft PR remains the maintainer's final GitHub presentation review surface.
 
-The generator, aggregate records and technical figures are part of the repository source documentation and retain the repository's applicable license. Maintainer editorial approval, screenshot/photograph rights and the separate distribution licensing gates remain open. No merge, release or public distribution is authorized by figure verification.
+The generator, aggregate records and technical figures are part of the repository source documentation and retain the repository's applicable license. Distribution licensing and hardware photography remain separate. No merge, release or public distribution is authorized by figure verification.

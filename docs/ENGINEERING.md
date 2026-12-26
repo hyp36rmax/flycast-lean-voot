@@ -1,6 +1,6 @@
 # Flycast Lean VOOT engineering
 
-Our starting point was a working Flycast runtime for the original NAOMI game. Keeping that foundation let us investigate display, execution and cabinet-link problems without replacing the emulator around them.
+Flycast already ran original NAOMI software. PROJECT OT development focused on display, input delivery, execution and linked cabinet behavior.
 
 Flycast Lean VOOT remains a C++ source project that builds a native executable, `flycast.exe`. It runs the guest software, renders the game and produces audio. Host integration interfaces let a separate application supply configuration, route input and manage session processes.
 
@@ -55,11 +55,19 @@ Waiting for cabinet data was a host CPU cost worth investigating. The original L
 
 The later LAN transport has its own worker and lifecycle. Its behavior and measurements need to be assessed in that context; the older Local VS timing study does not qualify LAN performance. [Performance evidence](performance/PERFORMANCE.md#naomi-receive-waiting)
 
+## PROJECT OT RC2 integration
+
+Solo and Local VS use one Runtime profile. LAN VS uses a separate profile for communication between PCs. Each LAN station keeps its own Player 1 identity, VMU and display settings, regardless of cabinet role.
+
+RC2 checks covered independent Local VS controls and audio, physical two-PC LAN combat, VMU ownership and linked arena behavior. Two-player Training checks covered recording, playback and a return to live control.
+
+[RC2 qualification](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#release-qualification) · [Linked arena research](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md#bringing-secret-arenas-to-lan-vs) · [RC2 Runtime source](https://github.com/hyp36rmax/flycast-lean-voot/releases/tag/source-v0.8.0-rc.2)
+
 ## Validation scope
 
 FLV-GIT01 built both Release profiles from a clean checkout with verified offline dependencies. It recorded 25 passing focused rendering/aspect tests, four host fixtures, four transport scenarios and four actual runtime startup/shutdown scenarios. One inherited microbenchmark remained disabled. Eight compiler comparisons covered both variants across four affected translation units, normalizing source paths, diagnostic line numbers and formatting.
 
-Those results apply to the source checkpoint above. Physical gameplay, controller/display checks and sustained cross-PC LAN sessions remain pending for this revision. Historical performance studies retain their own [workload limits](performance/PERFORMANCE.md).
+FLV-GIT01 covered source checkpoint `e8d678072a10`. Physical RC2 gameplay checks apply to released builds. Historical studies retain their [workload limits](performance/PERFORMANCE.md).
 
 ## Documentation map
 
