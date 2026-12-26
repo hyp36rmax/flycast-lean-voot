@@ -96,7 +96,7 @@ Getting the original game running gave us a baseline. The work that followed foc
 | LAN VS | A dedicated receive worker handles network traffic while each station runs its own cabinet | [Transport](docs/ENGINEERING.md#cabinet-communication) · [Initialization](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#network-initialization-research) |
 | RC2 builds | Solo, Local VS and Training share one native build. LAN VS uses a separate transport build from matching source | [Runtime variants](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#native-runtime-variants) · [Build records](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#preserving-validated-binaries) |
 
-### PROJECT OT RC2 engineering
+### Runtime engineering for PROJECT OT RC2
 
 Flycast Lean VOOT runs each NAOMI cabinet. PROJECT OT routes player input, coordinates sessions and presents gameplay. [Engineering & Technical Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md) follows a Twin-Stick input from controller acquisition through JVS, SH-4 execution, PowerVR rendering and display output.
 
@@ -108,64 +108,19 @@ A repeated lookup can be inexpensive once and costly across a full match. Early 
 
 [Runtime profiling](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#identifying-avoidable-work) · [Rejected experiments](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#lessons-from-rejected-experiments) · [Flycast 2.7 comparison](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#published-rc2-performance-comparison)
 
-#### From Twin-Stick to JVS
+#### Frame presentation and cabinet waits
 
-At 60 Hz, one gameplay frame spans about 16.67 ms. Polling every millisecond gives each player more chances to deliver a fresh direction or trigger press before VOOT samples input. A controller reporting less frequently can still return the same state across several polls.
-
-![Controller acquisition before and after polling changes](https://cdn.jsdelivr.net/gh/hyp36rmax/project-ot@d22646013426a1c8b514e02aed14b3f4003bebfc/assets/journals/engineering/02-polling.png)
-
-| Area | How it works | Research |
-| --- | --- | --- |
-| Input delivery | A dedicated controller worker targets 1000 Hz. One host study measured 996.72 Hz with a 1.29 ms P95 polling interval. Physical response also depends on hardware and display timing. | [Acquisition study](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#controller-acquisition-study) · [Input path](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#input-delivery) |
-| Twin-Sticks | Controller assignments follow each player through gameplay and menus. Dedicated profiles cover Reflex Adapt, Raphnet, HORI and Tanita. | [SEGA controllers](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#original-sega-controllers) · [Modern Twin-Sticks](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#modern-twin-sticks) |
-
-#### Frame pacing and linked cabinets
-
-A dash can register on time while its first visible frame waits behind an earlier one. Following completed frames through presentation helped separate input delivery from display delay. Physical button-to-screen timing still needs a hardware measurement.
+A completed frame can still wait in a presentation queue. Flycast Lean VOOT requests a shorter DXGI queue. Measuring render starts separately helps identify delays before a frame reaches that queue.
 
 ![How queued frames affect presentation timing](https://cdn.jsdelivr.net/gh/hyp36rmax/project-ot@d22646013426a1c8b514e02aed14b3f4003bebfc/assets/journals/engineering/03-presentation.png)
 
-| Area | How it works | Research |
-| --- | --- | --- |
-| Frame presentation | A finished frame can still wait in a display queue. Tracking render completion and presentation separately helped identify avoidable buffering. | [Presentation delay](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#discovering-delayed-frame-presentation) · [Hardware](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#development-hardware) |
-| Cabinet synchronization | During one linked combat study, P1 sustained 59.89 FPS and P2 sustained 59.88 FPS. Frame intervals and input delivery were measured separately for both players. | [SYNC25](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#sync25-engineering-measurements) · [Combat timing](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#evaluating-synchronization-during-combat) |
-| Display layouts | Local VS supports side by side, stacked and dedicated displays. LAN players can change aspect ratio independently during combat with F6. | [Viewport layouts](https://github.com/hyp36rmax/project-ot/blob/main/docs/display.md) · [Station settings](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#independent-station-configuration) |
-| Player identity and ping | Each viewport can show its player handle. LAN VS displays measured round-trip time when available. Station names identify PCs during discovery. | [Gameplay overlays](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#player-name-and-network-ping) |
+Each Local VS cabinet also spends time waiting for its partner. On Windows, the Runtime waits for socket readiness within the communication board’s existing deadline. A linked study measured CPU work during those waits. LAN VS uses a separate receive worker.
 
-At 1920 × 1080 per cabinet, Local VS renders about 4.15 million pixels across both views per frame. At 3840 × 2160 per cabinet, that grows to 16.59 million. Internal pixel count describes rendering workload. Actual frame time also depends on scene complexity, CPU work and GPU capacity.
+[Presentation timing](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#discovering-delayed-frame-presentation) · [Cabinet communication](docs/ENGINEERING.md#cabinet-communication) · [Receive study](docs/performance/PERFORMANCE.md#naomi-receive-waiting)
 
-[Rendering workload](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#internal-rendering-workload) · [Measurement limits](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#understanding-measurement-limitations) · [Future NAOMI hardware comparisons](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#original-naomi-comparisons)
+#### PROJECT OT integration
 
-#### Reading an attack frame by frame
-
-A weapon can fire several times during one attack. A projectile spawn marks one event within that attack. Spacing between shots describes firing rhythm. To measure recovery, follow when normal actions become available again. A valid cancel can open earlier.
-
-![Walking RW in Training with steel blue Startup, amber Active, mauve Recovery and green cancel eligibility](https://cdn.jsdelivr.net/gh/hyp36rmax/project-ot@d22646013426a1c8b514e02aed14b3f4003bebfc/assets/journals/engineering/04-frame-meter.png)
-
-Porcupine’s research provided frame timing references. Mizuumi supplied move descriptions and command references. Native gameplay observations helped distinguish individual weapon events from action phases.
-
-| Area | How it works | Research |
-| --- | --- | --- |
-| Training frame data | Shared action recognition combines movement, animation, weapon events and action availability across Virtuaroids. Frame Meter shows Startup, Active and Recovery with a separate lane for cancel windows. | [Action recognition](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#shared-action-recognition) · [Frame Meter](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#frame-meter) · [Cancels](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#recovery-and-cancellation-research) |
-| Two-player Training | Each player gets independent Input History, Input Rhythm, Frame Data and meters. F4 cycles views during combat. Pause hides overlays. | [Player views](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#independent-two-player-training) · [Input Rhythm](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#input-rhythm) |
-| Recording and playback | Six shared slots retain player ownership and gameplay timing. Once, Loop and Random playback leave opposing controls live. | [Recording modes](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#six-shared-recording-slots) · [Linked Training fixes](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#linked-training-corrections) |
-
-[Timing references](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#establishing-frame-timing) · [Recording ownership](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#recording-ownership)
-
-#### VMUs, arenas and linked gameplay
-
-Switching cabinet roles should leave each player’s custom VR on their own station. Both cabinets also need to agree on where a fight takes place. A matching stage ID alone can’t verify movement or collision behavior.
-
-| Area | How it works | Research |
-| --- | --- | --- |
-| VMU ownership | Local players keep separate cards. Each LAN station uses its own P1 card regardless of MASTER or SLAVE assignment. | [Cabinet setup](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#native-cabinet-initialization) · [LAN ownership](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#lan-vs-ownership) · [Custom emblems](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#vmu-presentation) |
-| Secret arenas | Both cabinets agree on arena IDs. Distorted Shrine, Tangram Zero Orbit, Space Carrier and Training Grid each needed separate checks for movement and collision behavior. | [Linked results](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#linked-arena-validation) · [Free-floating combat](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md#discovering-free-floating-combat) · [Grid boundaries](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md#three-independent-responsibilities) |
-| Arena resources | First launch prepares Space Carrier and Training Grid resources locally from a compatible player-supplied archive. | [Resource preparation](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md#local-arena-resource-preparation) · [Space Carrier](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md#creating-an-orbital-setting) |
-| Hidden Virtuaroids | Matching unlock settings extend AJIM access to LAN VS. Prototype Temjin and Prototype Raiden retain their selection combinations. | [Character access](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#hidden-virtuaroids) · [Development history](https://github.com/hyp36rmax/project-ot/blob/main/docs/development-history.md#ajim-and-prototype-virtuaroids) |
-
-Automated linked sessions covered all four arenas. Tangram Zero Orbit required matching free-floating movement. Training Grid required matching floor boundaries and projectile collisions. Across 265 paired gameplay frames, both cabinets reported matching health.
-
-[VMU save formats](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#supported-save-formats) · [Secret Arena Research](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md)
+PROJECT OT Experience handles controller polling, player assignments and viewport layout. Flycast Lean VOOT receives routed input and runs each cabinet. See [input delivery](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#input-delivery), [linked combat measurements](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#sync25-engineering-measurements) and [VMU ownership](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#lan-vs-ownership) for examples of both layers working together.
 
 #### Matching RC2 binaries to source
 
@@ -177,7 +132,7 @@ Release records identify each native build and its corresponding source. RC2 ret
 
 A matched 3840×1080 Solo replay shows the visibility correction restoring the far mesh at the left edge:
 
-![VIS-01: matched 3840×1080 frames, with the far left-edge mesh absent before the guest visibility correction and present afterward](https://cdn.jsdelivr.net/gh/hyp36rmax/flycast-lean-voot@10bcabfb08637e78c42407bf4548cb52e1184df7/docs/assets/rendering/voot-visibility-comparison.png)
+![VIS-01: matched 3840×1080 frames, with the far left-edge mesh absent before the guest visibility correction and present afterward](docs/assets/rendering/voot-visibility-comparison.png)
 
 Left: original visibility. Right: correction enabled. Both captures retain the same projection and vertical framing. This documents restored geometry submission, not a gameplay FPS gain. [Full-resolution captures and provenance](docs/rendering/RENDERING.md#vis-01-matched-gameplay-comparison) · [Projection and clipping diagram](docs/assets/rendering/horplus-clipping.svg)
 
@@ -185,16 +140,19 @@ Gameplay captures show original SEGA artwork.
 
 ## Performance and Validation
 
-**What each benchmark measures**
+### Runtime measurements
 
-- **Flycast Lean VOOT Runtime** handles SH-4 execution, PowerVR parsing, DX11 rendering and cabinet communication. Component studies measure individual Runtime changes.
-- **PROJECT OT Experience** handles host controller polling, player assignments and input routing. The 996.72 Hz result measures controller acquisition on Windows.
-- **Local VS** measures both cabinets in play. The 21% reduction in average software input time and 49% relative reduction in samples over 16.67 ms compare different input paths. Synthetic inputs entered Flycast 2.7 at JVS read and Lean through the controller worker. Timing ended at host detection. These results cannot isolate either layer’s contribution or establish physical button-to-screen latency.
-- **Renderer frame pacing** came from a separate comparison. P95 frame intervals fell 33% in those runs.
+| Study | Measured change | Scope |
+| --- | --- | --- |
+| [PowerVR parser](docs/performance/PERFORMANCE.md#palette-conversion) | Mean parsing time fell from 854.255 to 788.963 µs per frame | Saved Solo battle, 1,200 frames per variant |
+| [SH-4 dispatch](docs/performance/PERFORMANCE.md#sh-4-block-dispatch) | Mean execution cycles fell 7.35%. P99 render-start intervals grew 1.86 ms | Saved Solo battle, 600 frames per variant |
+| [NAOMI receive waits](docs/performance/PERFORMANCE.md#naomi-receive-waiting) | Mean active cycles per sample fell from 11,144,486 to 67,436 on SLAVE. MASTER moved from 46,605 to 47,724 | Local link, 600 samples per cabinet |
 
-During short pre-RC2 Local VS runs, P1 and P2 median software input times averaged **8.39 ms** with Lean and **10.59 ms** with Flycast 2.7. [Test setup and measurement limits](docs/performance/PERFORMANCE.md#local-vs-flycast-27-vs-flycast-lean-voot) cover input timing and a separate frame pacing comparison.
+Each study isolates a specific workload. CPU savings during a cabinet wait describe active work, not elapsed network latency.
 
-![Pre-RC2 Local VS software input and frame pacing compared with Flycast 2.7](https://cdn.jsdelivr.net/gh/hyp36rmax/project-ot@765f9192abbd1eb33eac36ebbe25d03b9c1e1537/assets/rc2/local-vs-timing.png)
+### PROJECT OT Local VS comparison
+
+[PROJECT OT’s Local VS study](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#published-rc2-performance-comparison) compares Flycast 2.7 with a pre-RC2 setup using Lean. Input entered at different points, so the comparison cannot isolate Runtime gains or establish physical button-to-screen latency. A separate renderer test measured frame pacing. [Test setup and measurement limits](docs/performance/PERFORMANCE.md#local-vs-flycast-27-vs-flycast-lean-voot)
 
 Both Windows x64 profiles passed focused build and startup checks at `e8d678072a10`. [Validation scope](docs/ENGINEERING.md#validation-scope) separates those checks from RC2 gameplay results.
 
