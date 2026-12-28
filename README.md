@@ -76,6 +76,8 @@ Two players, two linked NAOMI cabinets, one PC. Local VS brought input timing in
 
 ![Local VS cabinet communication on one PC](https://cdn.jsdelivr.net/gh/hyp36rmax/flycast-lean-voot@10bcabfb08637e78c42407bf4548cb52e1184df7/docs/assets/linked-cabinets.png)
 
+**Controller & Performance Update** · [PROJECT OT v0.8.2-rc.2](https://github.com/hyp36rmax/project-ot/releases/tag/v0.8.2-rc.2) · [Matching Flycast Lean VOOT source](https://github.com/hyp36rmax/flycast-lean-voot/releases/tag/source-v0.8.2-rc.2)
+
 [PROJECT OT RC2](https://github.com/hyp36rmax/project-ot/releases/tag/v0.8.0-rc.2) covers Solo, Local VS, LAN VS and Training. For a matching Runtime build, start with [RC2 Runtime source](https://github.com/hyp36rmax/flycast-lean-voot/releases/tag/source-v0.8.0-rc.2).
 
 [Development Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/development-history.md) · [Engineering & Technical Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md) · [Secret Arena Research](https://github.com/hyp36rmax/project-ot/blob/main/docs/secret-arena-research.md)
@@ -90,6 +92,7 @@ Getting the original game running gave us a baseline. The work that followed foc
 | Hor+ presentation | Render-target-aware projection and guarded horizontal tile clipping | [Projection and clipping](docs/rendering/RENDERING.md#hor-projection-and-clipping) |
 | VOOT visibility | A narrowly matched correction for horizontal bounds in Flycast's dynamic SH-4 execution path | [Visibility investigation](docs/rendering/RENDERING.md#voot-horizontal-visibility) |
 | SH-4 execution | Direct MMU-off block lookup with the existing MMU-enabled fallback | [Execution study](docs/performance/PERFORMANCE.md#sh-4-block-dispatch) |
+| Training telemetry | Shared memory communication for linked Training sessions, reducing repeated file access and intermittent telemetry write failures | [Engineering & Technical Journal](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#shared-memory-training-telemetry) |
 | Cabinet communication | Windows readiness waiting and separate Solo/Local and LAN configurations | [Runtime profiles](docs/ENGINEERING.md#runtime-profiles) |
 | Hosted startup | Separate signals for process creation, first frame submission, activation and shutdown | [Host interface](docs/ENGINEERING.md#external-integration) |
 | Local VS | Two Runtime processes maintain independent input, game state, rendering and audio while exchanging native cabinet data | [Cabinet link](https://github.com/hyp36rmax/project-ot/blob/main/docs/technical-journal.md#two-independent-cabinets) |
